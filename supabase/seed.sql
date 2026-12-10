@@ -1,0 +1,22 @@
+insert into items (id, name, category, org, price_per_day, status, condition, description, qr_code, photo) values
+('digital-oscilloscope-100mhz', 'Digital Oscilloscope 100MHz', 'Electronics', 'ECE Laboratory', 80, 'available', 'Very good', '2-channel bench scope with probes.', 'EQT-0001', '/items/digital-oscilloscope-100mhz.svg'),
+('bench-power-supply-30v-5a', 'Bench Power Supply 30V/5A', 'Electronics', 'ECE Laboratory', 50, 'available', 'Good', 'Adjustable DC supply with current limit.', 'EQT-0002', '/items/bench-power-supply-30v-5a.svg'),
+('digital-multimeter', 'Digital Multimeter', 'Electronics', 'ECE Laboratory', 20, 'available', 'Good', 'Auto-ranging, comes with leads.', 'EQT-0003', '/items/digital-multimeter.svg'),
+('soldering-station', 'Soldering Station', 'Electronics', 'Robotics Club', 30, 'available', 'Good', 'Temperature-controlled, 3 spare tips.', 'EQT-0004', '/items/soldering-station.svg'),
+('esp32-devkit-bundle', 'ESP32 DevKit Bundle', 'Electronics', 'Robotics Club', 25, 'available', 'Very good', 'ESP32 board, breadboard, jumper wires.', 'EQT-0005', '/items/esp32-devkit-bundle.svg'),
+('fpga-development-board', 'FPGA Development Board', 'Electronics', 'ECE Laboratory', 60, 'available', 'Good', 'Entry-level FPGA kit with USB programmer.', 'EQT-0006', '/items/fpga-development-board.svg'),
+('logic-analyzer-8-channel', 'Logic Analyzer 8-Channel', 'Electronics', 'ECE Laboratory', 35, 'available', 'Good', 'USB logic analyzer with clips.', 'EQT-0007', '/items/logic-analyzer-8-channel.svg'),
+('arduino-starter-kit', 'Arduino Starter Kit', 'Electronics', 'IEEE Student Branch', 25, 'available', 'Good', 'Uno board, sensors, LEDs, resistors.', 'EQT-0008', '/items/arduino-starter-kit.svg'),
+('t-square-36', 'T-Square 36"', 'Drafting', 'Drafting Room', 10, 'available', 'Fair', 'Aluminum T-square for plates.', 'EQT-0009', '/items/t-square-36.svg'),
+('drafting-set-compass-dividers', 'Drafting Set (Compass & Dividers)', 'Drafting', 'Drafting Room', 15, 'available', 'Good', 'Full set in a hard case.', 'EQT-0010', '/items/drafting-set-compass-dividers.svg'),
+('drawing-board-a2', 'Drawing Board A2', 'Drafting', 'Drafting Room', 20, 'available', 'Good', 'Portable board with parallel ruler.', 'EQT-0011', '/items/drawing-board-a2.svg'),
+('engineer-s-scale-ruler', 'Engineer''s Scale Ruler', 'Drafting', 'Drafting Room', 8, 'available', 'Very good', 'Triangular scale, 6 faces.', 'EQT-0012', '/items/engineer-s-scale-ruler.svg'),
+('digital-caliper-150mm', 'Digital Caliper 150mm', 'Measurement', 'Mechanical Lab', 15, 'available', 'Very good', 'Metric/inch, 0.01mm resolution.', 'EQT-0013', '/items/digital-caliper-150mm.svg'),
+('laser-distance-meter', 'Laser Distance Meter', 'Measurement', 'Civil Engineering Dept.', 25, 'available', 'Good', 'Up to 40m range.', 'EQT-0014', '/items/laser-distance-meter.svg'),
+('surveying-tripod', 'Surveying Tripod', 'Measurement', 'Civil Engineering Dept.', 20, 'available', 'Fair', 'Adjustable aluminum tripod.', 'EQT-0015', '/items/surveying-tripod.svg'),
+('crimping-tool-set', 'Crimping Tool Set', 'Lab tools', 'Robotics Club', 15, 'available', 'Good', 'Ratcheting crimper with assorted terminals.', 'EQT-0016', '/items/crimping-tool-set.svg'),
+('hand-tool-kit', 'Hand Tool Kit', 'Lab tools', 'Mechanical Lab', 18, 'available', 'Good', 'Screwdrivers, pliers, hex keys, wrench.', 'EQT-0017', '/items/hand-tool-kit.svg'),
+('heat-gun', 'Heat Gun', 'Lab tools', 'Mechanical Lab', 20, 'available', 'Good', 'Two heat settings, nozzle attachments.', 'EQT-0018', '/items/heat-gun.svg'),
+('safety-goggles', 'Safety Goggles', 'Safety', 'ECE Laboratory', 5, 'available', 'Good', 'Anti-fog, fits over glasses.', 'EQT-0019', '/items/safety-goggles.svg'),
+('lab-coat-m', 'Lab Coat (M)', 'Safety', 'Chemistry Dept.', 5, 'available', 'Good', 'Medium, cotton blend.', 'EQT-0020', '/items/lab-coat-m.svg')
+on conflict (id) do nothing;

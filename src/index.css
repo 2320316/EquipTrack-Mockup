@@ -1,0 +1,278 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bricolage Grotesque", "IBM Plex Sans", ui-sans-serif, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --color-brand: #f47b20;
+  --color-brand-dark: #9e4706;
+  --color-ink: #182026;
+  --color-muted: #525e6b;
+  --color-surface: #f4f6f8;
+  --color-line: #dde2e8;
+  --color-blue: #1a54c7;
+}
+
+:root {
+  --target-size: 38px;
+  accent-color: var(--color-brand);
+  scroll-padding-top: 4.5rem;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
+}
+
+body {
+  @apply bg-white text-ink font-sans antialiased;
+  overflow-wrap: break-word;
+  caret-color: var(--color-brand-dark);
+}
+
+::selection {
+  background: #fde2c8;
+  color: var(--color-ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+p, li {
+  text-wrap: pretty;
+}
+
+:where(a, code) {
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-dark);
+  outline-offset: 2px;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-50;
+  min-block-size: var(--target-size);
+}
+
+.btn-primary {
+  @apply bg-brand text-ink hover:bg-[#e56d12];
+}
+
+.btn-ghost {
+  @apply border border-line bg-white text-ink hover:border-brand-dark hover:bg-surface;
+}
+
+.btn-danger {
+  @apply border border-red-300 bg-white text-red-700 hover:bg-red-50;
+}
+
+.chip {
+  @apply inline-flex items-center justify-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm font-semibold transition;
+  min-block-size: var(--target-size);
+}
+
+.field {
+  @apply w-full rounded-md border border-line bg-white px-3 py-2 text-sm text-ink outline-none transition focus:border-brand-dark;
+  min-block-size: var(--target-size);
+}
+
+.field::placeholder {
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+:where(input, select, textarea).field:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #b91c1c;
+  background-color: #fef2f2;
+}
+
+.rule {
+  @apply h-0.5 w-24 bg-brand;
+}
+
+/* Native modal dialog scroll containment & backdrop */
+dialog.eqt-dialog {
+  margin: auto;
+  max-inline-size: min(30rem, calc(100dvw - 2rem));
+  inline-size: 100%;
+  border-radius: 0.75rem;
+  border: 1px solid var(--color-line);
+  background: #ffffff;
+  color: var(--color-ink);
+  padding: 1.5rem;
+  box-shadow: 0 20px 45px -12px rgb(24 32 38 / 0.25);
+}
+
+dialog.eqt-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.eqt-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgb(24 32 38 / 0.45);
+  backdrop-filter: blur(2px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog.eqt-dialog[open] {
+    animation: eqt-dialog-in 140ms cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes eqt-dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Accessible tablist with shape indicator (WCAG 1.4.1 / forced-colors safe) */
+.eqt-tablist {
+  display: flex;
+  overflow-x: auto;
+  gap: 0.25rem;
+  border-block-end: 1px solid var(--color-line);
+  scroll-snap-type: inline proximity;
+}
+
+.eqt-tab {
+  position: relative;
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.625rem 0.9rem;
+  min-block-size: var(--target-size);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  scroll-snap-align: start;
+  white-space: nowrap;
+}
+
+.eqt-tab:hover {
+  color: var(--color-ink);
+}
+
+.eqt-tab[aria-selected="true"] {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.eqt-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--color-brand-dark);
+}
+
+/* Responsive table -> stacked cards inside narrow containers */
+.table-wrapper {
+  overflow-x: auto;
+  max-inline-size: 100%;
+  container-type: inline-size;
+}
+
+.responsive-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 0.875rem;
+}
+
+.responsive-table thead th {
+  position: sticky;
+  inset-block-start: 0;
+  background: var(--color-surface);
+  z-index: 1;
+}
+
+@container (width < 620px) {
+  .responsive-table,
+  .responsive-table thead,
+  .responsive-table tbody,
+  .responsive-table tr,
+  .responsive-table th,
+  .responsive-table td {
+    display: block;
+  }
+
+  .responsive-table thead {
+    display: none;
+  }
+
+  .responsive-table tbody tr {
+    margin: 0.65rem;
+    border: 1px solid var(--color-line);
+    border-radius: 0.5rem;
+    background: #ffffff;
+    padding: 0.5rem 0.75rem;
+  }
+
+  .responsive-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.375rem 0.25rem;
+    border: 0;
+    text-align: right;
+  }
+
+  .responsive-table tbody td[data-label]::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--color-muted);
+    text-align: left;
+  }
+
+  .responsive-table tbody td.cell-primary {
+    display: block;
+    text-align: left;
+    border-bottom: 1px solid var(--color-line);
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+  }
+
+  .responsive-table tbody td.cell-actions {
+    justify-content: flex-end;
+    padding-top: 0.5rem;
+    border-top: 1px solid var(--color-line);
+    margin-top: 0.25rem;
+  }
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
